@@ -5,13 +5,13 @@ Pytest configuration and fixtures.
 import pytest
 from openmls_dave import (
     MlsClient,
-    MlsGroup,
     SFrameContext,
     SFrameMultiContext,
     KeyRatchet,
     KeyRatchetManager,
     DaveSession,
 )
+from openmls_dave import MlsGroupWrapper as MlsGroup
 
 
 def to_bytes(data):

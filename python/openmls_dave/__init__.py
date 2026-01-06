@@ -10,7 +10,7 @@ from openmls_dave._lib import (
     MlsClient,
 
     # Group
-    MlsGroupWrapper as MlsGroup,
+    MlsGroupWrapper,
     CommitResult,
     ProcessedMessage,
 
@@ -36,7 +36,7 @@ __version__ = "0.1.0"
 __all__ = [
     # Core classes
     "MlsClient",
-    "MlsGroup",
+    "MlsGroupWrapper",
     "CommitResult",
     "ProcessedMessage",
 
