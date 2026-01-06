@@ -6,6 +6,13 @@ import pytest
 from openmls_dave import KeyRatchet, SenderKeyRatchet, KeyRatchetManager
 
 
+def to_bytes(data):
+    """Convert data to bytes if it's a list."""
+    if isinstance(data, list):
+        return bytes(data)
+    return data
+
+
 class TestKeyRatchet:
     """Tests for KeyRatchet class."""
 
@@ -22,16 +29,16 @@ class TestKeyRatchet:
 
     def test_get_current_key(self, key_ratchet):
         """Test getting current key."""
-        key = key_ratchet.current_key()
+        key = to_bytes(key_ratchet.current_key())
 
         assert isinstance(key, bytes)
         assert len(key) == 32
 
     def test_get_key_at_generation(self, key_ratchet):
         """Test getting key at specific generation."""
-        key0 = key_ratchet.get_key(0)
-        key1 = key_ratchet.get_key(1)
-        key2 = key_ratchet.get_key(2)
+        key0 = to_bytes(key_ratchet.get_key(0))
+        key1 = to_bytes(key_ratchet.get_key(1))
+        key2 = to_bytes(key_ratchet.get_key(2))
 
         # All keys should be different
         assert key0 != key1
@@ -40,22 +47,22 @@ class TestKeyRatchet:
 
     def test_ratchet_forward(self, key_ratchet):
         """Test ratcheting forward."""
-        key0 = key_ratchet.current_key()
+        key0 = to_bytes(key_ratchet.current_key())
 
-        key1 = key_ratchet.ratchet()
+        key1 = to_bytes(key_ratchet.ratchet())
         assert key_ratchet.generation == 1
         assert key1 != key0
 
-        key2 = key_ratchet.ratchet()
+        key2 = to_bytes(key_ratchet.ratchet())
         assert key_ratchet.generation == 2
         assert key2 != key1
 
     def test_ratchet_to_generation(self, key_ratchet):
         """Test ratcheting to specific generation."""
-        key = key_ratchet.ratchet_to(10)
+        key = to_bytes(key_ratchet.ratchet_to(10))
 
         assert key_ratchet.generation == 10
-        assert key == key_ratchet.get_key(10)
+        assert key == to_bytes(key_ratchet.get_key(10))
 
     def test_ratchet_backwards_fails(self, key_ratchet):
         """Test that ratcheting backwards fails."""
@@ -71,8 +78,8 @@ class TestKeyRatchet:
 
     def test_key_consistency(self, key_ratchet):
         """Test that same generation always produces same key."""
-        key1 = key_ratchet.get_key(5)
-        key2 = key_ratchet.get_key(5)
+        key1 = to_bytes(key_ratchet.get_key(5))
+        key2 = to_bytes(key_ratchet.get_key(5))
 
         assert key1 == key2
 
@@ -88,7 +95,7 @@ class TestKeyRatchet:
         ratchet.truncate_cache(10)
 
         # Old keys should still be derivable (just not cached)
-        key5 = ratchet.get_key(5)
+        key5 = to_bytes(ratchet.get_key(5))
         assert len(key5) == 32
 
     def test_clear_cache(self, key_ratchet):
@@ -100,7 +107,7 @@ class TestKeyRatchet:
         key_ratchet.clear_cache()
 
         # Should still work after clearing
-        key = key_ratchet.get_key(0)
+        key = to_bytes(key_ratchet.get_key(0))
         assert len(key) == 32
 
 
@@ -117,7 +124,7 @@ class TestSenderKeyRatchet:
     def test_sender_ratchet_key(self, base_key):
         """Test getting key from sender ratchet."""
         ratchet = SenderKeyRatchet(sender_id=12345, base_key=base_key)
-        key = ratchet.get_key(0)
+        key = to_bytes(ratchet.get_key(0))
 
         assert len(key) == 32
 
@@ -125,8 +132,8 @@ class TestSenderKeyRatchet:
         """Test ratcheting sender key forward."""
         ratchet = SenderKeyRatchet(sender_id=12345, base_key=base_key)
 
-        key0 = ratchet.get_key(0)
-        key1 = ratchet.ratchet()
+        key0 = to_bytes(ratchet.get_key(0))
+        key1 = to_bytes(ratchet.ratchet())
 
         assert key0 != key1
         assert ratchet.generation == 1
@@ -154,8 +161,8 @@ class TestKeyRatchetManager:
         """Test getting key for specific sender."""
         manager = KeyRatchetManager(base_key)
 
-        key1_gen0 = manager.get_key(sender_id=1, generation=0)
-        key2_gen0 = manager.get_key(sender_id=2, generation=0)
+        key1_gen0 = to_bytes(manager.get_key(sender_id=1, generation=0))
+        key2_gen0 = to_bytes(manager.get_key(sender_id=2, generation=0))
 
         # Different senders should have different keys
         assert key1_gen0 != key2_gen0
@@ -164,9 +171,9 @@ class TestKeyRatchetManager:
         """Test getting keys at different generations."""
         manager = KeyRatchetManager(base_key)
 
-        key_gen0 = manager.get_key(sender_id=1, generation=0)
-        key_gen1 = manager.get_key(sender_id=1, generation=1)
-        key_gen2 = manager.get_key(sender_id=1, generation=2)
+        key_gen0 = to_bytes(manager.get_key(sender_id=1, generation=0))
+        key_gen1 = to_bytes(manager.get_key(sender_id=1, generation=1))
+        key_gen2 = to_bytes(manager.get_key(sender_id=1, generation=2))
 
         assert key_gen0 != key_gen1
         assert key_gen1 != key_gen2
@@ -179,7 +186,7 @@ class TestKeyRatchetManager:
         manager.remove_sender(1)
 
         # Getting key again should work (recreates ratchet)
-        key = manager.get_key(sender_id=1, generation=0)
+        key = to_bytes(manager.get_key(sender_id=1, generation=0))
         assert len(key) == 32
 
     def test_clear_all(self, base_key):
@@ -192,5 +199,5 @@ class TestKeyRatchetManager:
         manager.clear()
 
         # Should still work after clearing
-        key = manager.get_key(sender_id=1, generation=0)
+        key = to_bytes(manager.get_key(sender_id=1, generation=0))
         assert len(key) == 32

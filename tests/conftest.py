@@ -14,6 +14,13 @@ from openmls_dave import (
 )
 
 
+def to_bytes(data):
+    """Convert data to bytes if it's a list."""
+    if isinstance(data, list):
+        return bytes(data)
+    return data
+
+
 @pytest.fixture
 def client_alice():
     """Create an MLS client for Alice."""
