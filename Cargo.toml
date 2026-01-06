@@ -1,0 +1,31 @@
+[package]
+name = "openmls_dave"
+version = "0.1.0"
+edition = "2026"
+description = "OpenMLS bindings for Discord DAVE protocol"
+license = "MIT"
+
+[lib]
+name = "openmls_dave"
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+pyo3 = { version = "0.20", features = ["extension-module"] }
+openmls = "0.5"
+openmls_rust_crypto = "0.2"
+openmls_basic_credential = "0.2"
+openmls_traits = "0.2"
+tls_codec = { version = "0.4", features = ["derive"] }
+thiserror = "1.0"
+aes-gcm = "0.10"
+hkdf = "0.12"
+sha2 = "0.10"
+rand = "0.8"
+parking_lot = "0.12"
+
+[dev-dependencies]
+pyo3 = { version = "0.20", features = ["auto-initialize"] }
+
+[features]
+default = []
+extension-module = ["pyo3/extension-module"]

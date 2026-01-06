@@ -1,0 +1,40 @@
+[project]
+name = "openmls-dave"
+version = "0.1.0"
+description = "OpenMLS bindings for Discord DAVE protocol implementation"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+classifiers = [
+    "Programming Language :: Rust",
+    "Programming Language :: Python :: Implementation :: CPython",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
+
+[
+project.optional-dependencies
+]
+dev = [
+    "pytest>=7.0",
+    "pytest-cov>=4.0",
+    "pytest-asyncio>=0.21",
+]
+
+[
+tool.maturin
+]
+features = ["pyo3/extension-module"]
+python-source = "python"
+module-name = "openmls_dave._lib"
+
+[
+tool.pytest.ini_options
+]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_functions = ["test_*"]
+addopts = "-v --tb=short"
