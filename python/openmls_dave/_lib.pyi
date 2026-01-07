@@ -11,7 +11,6 @@ DAVE_PROTOCOL_VERSION: int
 SFRAME_LABEL: str
 MEDIA_KEY_LENGTH: int
 
-
 class MlsClient:
     """
     MLS client for identity management and key package generation.
@@ -76,7 +75,6 @@ class MlsClient:
         ...
 
     def __repr__(self) -> str: ...
-
 
 class MlsGroupWrapper:
     """
@@ -249,7 +247,6 @@ class MlsGroupWrapper:
 
     def __repr__(self) -> str: ...
 
-
 class CommitResult:
     """
     Result of an MLS commit operation.
@@ -269,7 +266,6 @@ class CommitResult:
     def group_info(self) -> Optional[bytes]:
         """The serialized GroupInfo, if any."""
         ...
-
 
 class ProcessedMessage:
     """
@@ -292,7 +288,6 @@ class ProcessedMessage:
     def epoch(self) -> int:
         """The epoch after processing the message."""
         ...
-
 
 class SFrameHeader:
     """
@@ -340,7 +335,6 @@ class SFrameHeader:
             Tuple of (parsed header, bytes consumed).
         """
         ...
-
 
 class SFrameContext:
     """
@@ -417,7 +411,6 @@ class SFrameContext:
         ...
 
     def __repr__(self) -> str: ...
-
 
 class SFrameMultiContext:
     """
@@ -500,7 +493,6 @@ class SFrameMultiContext:
         """
         ...
 
-
 class KeyRatchet:
     """
     Key ratchet for forward-secure key derivation.
@@ -581,7 +573,6 @@ class KeyRatchet:
         """
         ...
 
-
 class SenderKeyRatchet:
     """
     Per-sender key ratchet.
@@ -627,7 +618,6 @@ class SenderKeyRatchet:
             32-byte key for the new generation.
         """
         ...
-
 
 class KeyRatchetManager:
     """

@@ -74,7 +74,7 @@ class TestMlsClient:
         identity = "用户123"
         client = MlsClient.from_string(identity)
 
-        assert to_bytes(client.identity) == identity.encode('utf-8')
+        assert to_bytes(client.identity) == identity.encode("utf-8")
 
     def test_binary_identity(self):
         """Test creating a client with arbitrary binary identity."""

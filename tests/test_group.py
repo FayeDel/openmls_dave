@@ -101,11 +101,13 @@ class TestMlsGroup:
 
     def test_export_secret(self, alice_group):
         """Test exporting a secret from the group."""
-        secret = to_bytes(alice_group.export_secret(
-            label="test label",
-            context=b"test context",
-            length=32,
-        ))
+        secret = to_bytes(
+            alice_group.export_secret(
+                label="test label",
+                context=b"test context",
+                length=32,
+            )
+        )
 
         assert isinstance(secret, bytes)
         assert len(secret) == 32

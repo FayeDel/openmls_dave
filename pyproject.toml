@@ -12,11 +12,10 @@ license = { text = "MIT" }
 classifiers = [
     "Programming Language :: Rust",
     "Programming Language :: Python :: Implementation :: CPython",
-    "Programming Language :: Python :: 3.8",
-    "Programming Language :: Python :: 3.9",
-    "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
 ]
 dependencies = []
 
@@ -27,6 +26,13 @@ dev = [
     "pytest-asyncio>=0.21",
     "maturin-import-hook>=0.3.0",
 ]
+
+[tool.black]
+line-length = 120
+
+[tool.isort]
+profile = "black"
+skip = ["__init__.py", "__init__.pyi"]
 
 [tool.maturin]
 features = ["pyo3/extension-module"]
@@ -41,5 +47,7 @@ addopts = "-v --tb=short"
 
 [dependency-groups]
 dev = [
+    "black>=25.12.0",
+    "isort>=7.0.0",
     "ty>=0.0.9",
 ]

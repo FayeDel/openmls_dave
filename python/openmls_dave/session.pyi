@@ -16,18 +16,18 @@ from openmls_dave._lib import (
     ProcessedMessage,
 )
 
-
 class SessionState(Enum):
     """DAVE session states."""
+
     INITIALIZED = ...
     JOINED = ...
     ACTIVE = ...
     LEFT = ...
 
-
 @dataclass
 class DaveParticipant:
     """Represents a participant in a DAVE session."""
+
     user_id: int
     key_id: int
     identity: bytes
@@ -37,22 +37,21 @@ class DaveParticipant:
         """Create participant from MLS identity."""
         ...
 
-
 @dataclass
 class EncryptedFrame:
     """An encrypted media frame."""
+
     data: bytes
     key_id: int
     counter: int
 
-
 @dataclass
 class DecryptedFrame:
     """A decrypted media frame."""
+
     data: bytes
     sender_key_id: int
     counter: int
-
 
 class DaveSession:
     """

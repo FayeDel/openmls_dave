@@ -23,6 +23,7 @@ from openmls_dave._lib import (
 
 class SessionState(Enum):
     """DAVE session states."""
+
     INITIALIZED = auto()
     JOINED = auto()
     ACTIVE = auto()
@@ -32,6 +33,7 @@ class SessionState(Enum):
 @dataclass
 class DaveParticipant:
     """Represents a participant in a DAVE session."""
+
     user_id: int
     key_id: int
     identity: bytes
@@ -55,6 +57,7 @@ class DaveParticipant:
 @dataclass
 class EncryptedFrame:
     """An encrypted media frame."""
+
     data: bytes
     key_id: int
     counter: int
@@ -63,6 +66,7 @@ class EncryptedFrame:
 @dataclass
 class DecryptedFrame:
     """A decrypted media frame."""
+
     data: bytes
     sender_key_id: int
     counter: int
@@ -336,8 +340,4 @@ class DaveSession:
         self._initialize_encryption()
 
     def __repr__(self) -> str:
-        return (
-            f"DaveSession(user_id={self.user_id}, "
-            f"state={self._state.name}, "
-            f"epoch={self.epoch})"
-        )
+        return f"DaveSession(user_id={self.user_id}, " f"state={self._state.name}, " f"epoch={self.epoch})"

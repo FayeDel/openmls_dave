@@ -8,22 +8,18 @@ for implementing Discord's DAVE protocol.
 from openmls_dave._lib import (
     # Client
     MlsClient,
-
     # Group
     MlsGroupWrapper,
     CommitResult,
     ProcessedMessage,
-
     # SFrame
     SFrameContext,
     SFrameHeader,
     SFrameMultiContext,
-
     # Key Ratchet
     KeyRatchet,
     SenderKeyRatchet,
     KeyRatchetManager,
-
     # Constants
     DAVE_PROTOCOL_VERSION,
     SFRAME_LABEL,
@@ -39,22 +35,18 @@ __all__ = [
     "MlsGroupWrapper",
     "CommitResult",
     "ProcessedMessage",
-
     # SFrame
     "SFrameContext",
     "SFrameHeader",
     "SFrameMultiContext",
-
     # Key management
     "KeyRatchet",
     "SenderKeyRatchet",
     "KeyRatchetManager",
-
     # High-level API
     "DaveSession",
     "DaveParticipant",
     "SessionState",
-
     # Constants
     "DAVE_PROTOCOL_VERSION",
     "SFRAME_LABEL",
