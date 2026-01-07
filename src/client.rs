@@ -1,19 +1,41 @@
 use crate::error::{DaveError, DaveResult};
-use openmls::prelude::{*, config::CryptoConfig};
+use openmls::prelude::*;
 use openmls_basic_credential::SignatureKeyPair;
 use openmls_rust_crypto::OpenMlsRustCrypto;
+use openmls_traits::OpenMlsProvider;
 use pyo3::prelude::*;
 use std::sync::Arc;
+use tls_codec::{Deserialize, Serialize};
 
 pub const CIPHERSUITE: Ciphersuite = Ciphersuite::MLS_128_DHKEMX25519_AES128GCM_SHA256_Ed25519;
 
+/// Internal struct to hold signature key data that can be shared
+pub struct SignatureKeyData {
+    pub public_key: Vec<u8>,
+    pub signature_scheme: SignatureScheme,
+}
+
 #[pyclass]
-#[derive(Clone)]
 pub struct MlsClient {
     pub(crate) identity: Vec<u8>,
     pub(crate) credential_with_key: CredentialWithKey,
-    pub(crate) signature_keys: SignatureKeyPair,
+    pub(crate) signature_key_data: SignatureKeyData,
     pub(crate) crypto: Arc<OpenMlsRustCrypto>,
+}
+
+impl Clone for MlsClient {
+    fn clone(&self) -> Self {
+        // Share the crypto provider Arc - this is crucial for key package storage
+        MlsClient {
+            identity: self.identity.clone(),
+            credential_with_key: self.credential_with_key.clone(),
+            signature_key_data: SignatureKeyData {
+                public_key: self.signature_key_data.public_key.clone(),
+                signature_scheme: self.signature_key_data.signature_scheme,
+            },
+            crypto: self.crypto.clone(), // Share the Arc, don't create new provider
+        }
+    }
 }
 
 #[pymethods]
@@ -43,7 +65,7 @@ impl MlsClient {
 
     #[getter]
     pub fn public_key(&self) -> Vec<u8> {
-        self.signature_keys.public().to_vec()
+        self.signature_key_data.public_key.clone()
     }
 
     pub fn generate_key_package(&self) -> PyResult<Vec<u8>> {
@@ -73,12 +95,13 @@ impl MlsClient {
             .map_err(|e| DaveError::Crypto(format!("{:?}", e)))?;
 
         signature_keys
-            .store(crypto.key_store())
+            .store(crypto.storage())
             .map_err(|e| DaveError::Crypto(format!("{:?}", e)))?;
 
-        // Create credential using the correct API from docs
-        let credential = Credential::new(identity.clone(), CredentialType::Basic)
-            .map_err(|e| DaveError::Mls(format!("{:?}", e)))?;
+        let public_key = signature_keys.public().to_vec();
+        let signature_scheme = CIPHERSUITE.signature_algorithm();
+
+        let credential = Credential::new(CredentialType::Basic, identity.clone());
 
         let credential_with_key = CredentialWithKey {
             credential,
@@ -88,25 +111,28 @@ impl MlsClient {
         Ok(MlsClient {
             identity,
             credential_with_key,
-            signature_keys,
+            signature_key_data: SignatureKeyData {
+                public_key,
+                signature_scheme,
+            },
             crypto,
         })
     }
 
     pub(crate) fn create_key_package(&self) -> DaveResult<Vec<u8>> {
-        let key_package = KeyPackage::builder()
+        let signer = self.get_signer()?;
+
+        let key_package_bundle = KeyPackage::builder()
             .build(
-                CryptoConfig {
-                    ciphersuite: CIPHERSUITE,
-                    version: ProtocolVersion::default(),
-                },
+                CIPHERSUITE,
                 self.crypto.as_ref(),
-                &self.signature_keys,
+                &signer,
                 self.credential_with_key.clone(),
             )
             .map_err(|e| DaveError::Mls(format!("{:?}", e)))?;
 
-        key_package
+        key_package_bundle
+            .key_package()
             .tls_serialize_detached()
             .map_err(|e| DaveError::Serialization(format!("{:?}", e)))
     }
@@ -115,8 +141,13 @@ impl MlsClient {
         self.crypto.as_ref()
     }
 
-    pub(crate) fn get_signer(&self) -> &SignatureKeyPair {
-        &self.signature_keys
+    pub(crate) fn get_signer(&self) -> DaveResult<SignatureKeyPair> {
+        SignatureKeyPair::read(
+            self.crypto.storage(),
+            &self.signature_key_data.public_key,
+            self.signature_key_data.signature_scheme,
+        )
+        .ok_or_else(|| DaveError::Crypto("Failed to read signature keys from storage".into()))
     }
 }
 

@@ -11,10 +11,10 @@ crate-type = ["cdylib", "rlib"]
 
 [dependencies]
 pyo3 = { version = "0.20", features = ["extension-module"] }
-openmls = { version = "0.5", features = ["test-utils"] }
-openmls_rust_crypto = "0.2"
-openmls_basic_credential = "0.2"
-openmls_traits = "0.2"
+openmls = { version = "0.7.1", features = ["test-utils"] }
+openmls_rust_crypto = "0.4"
+openmls_basic_credential = "0.4"
+openmls_traits = "0.4"
 tls_codec = { version = "0.4", features = ["derive"] }
 thiserror = "1.0"
 aes-gcm = "0.10"
