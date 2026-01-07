@@ -7,13 +7,13 @@ from enum import Enum
 from typing import Optional
 
 from openmls_dave._lib import (
+    CommitResult,
+    KeyRatchetManager,
     MlsClient,
     MlsGroupWrapper,
+    ProcessedMessage,
     SFrameContext,
     SFrameMultiContext,
-    KeyRatchetManager,
-    CommitResult,
-    ProcessedMessage,
 )
 
 class SessionState(Enum):

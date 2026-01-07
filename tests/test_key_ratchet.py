@@ -3,7 +3,8 @@ Tests for key ratcheting functionality.
 """
 
 import pytest
-from openmls_dave import KeyRatchet, SenderKeyRatchet, KeyRatchetManager
+
+from openmls_dave import KeyRatchet, KeyRatchetManager, SenderKeyRatchet
 
 
 def to_bytes(data):

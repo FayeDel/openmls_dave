@@ -4,7 +4,7 @@ Not strictly necessary, but including this feels easier down the road,
 especially because this points to Rust's bindings, at least in terms of pointing.
 """
 
-from typing import Optional, Tuple, List
+from typing import List, Optional, Tuple
 
 # Constants
 DAVE_PROTOCOL_VERSION: int

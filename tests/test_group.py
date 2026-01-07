@@ -3,7 +3,8 @@ Tests for MLS group functionality.
 """
 
 import pytest
-from openmls_dave import MlsClient, CommitResult, ProcessedMessage
+
+from openmls_dave import CommitResult
 from openmls_dave import MlsGroupWrapper as MlsGroup
 
 

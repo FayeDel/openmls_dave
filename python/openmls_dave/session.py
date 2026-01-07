@@ -11,13 +11,13 @@ from enum import Enum, auto
 from typing import Optional
 
 from openmls_dave._lib import (
+    CommitResult,
+    KeyRatchetManager,
     MlsClient,
     MlsGroupWrapper,
+    ProcessedMessage,
     SFrameContext,
     SFrameMultiContext,
-    KeyRatchetManager,
-    CommitResult,
-    ProcessedMessage,
 )
 
 

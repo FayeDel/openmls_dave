@@ -3,14 +3,11 @@ Integration tests for complete DAVE scenarios.
 """
 
 import pytest
+
 from openmls_dave import (
-    MlsClient,
-    SFrameContext,
-    SFrameMultiContext,
     DaveSession,
     SessionState,
 )
-from openmls_dave import MlsGroupWrapper as MlsGroup
 
 
 def to_bytes(data):

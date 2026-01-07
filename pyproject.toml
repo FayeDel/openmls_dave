@@ -32,7 +32,7 @@ line-length = 120
 
 [tool.isort]
 profile = "black"
-skip = ["__init__.py", "__init__.pyi"]
+skip = ["__init__.py", "__init__.pyi", ".venv"]
 
 [tool.maturin]
 features = ["pyo3/extension-module"]
