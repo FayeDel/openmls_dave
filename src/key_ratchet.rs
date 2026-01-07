@@ -6,7 +6,6 @@ use std::collections::HashMap;
 use std::sync::RwLock;
 
 const KEY_SIZE: usize = 32;
-const RATCHET_GENERATION_SHIFT: u32 = 16;
 const MAX_GENERATION_GAP: u32 = 256;
 
 /// Key ratchet for forward secrecy in media encryption

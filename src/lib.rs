@@ -13,7 +13,7 @@ pub use sframe::{SFrameContext, SFrameHeader, SFrameMultiContext};
 
 /// OpenMLS DAVE - Discord Audio/Video End-to-end Encryption bindings
 #[pymodule]
-fn _lib(_py: Python, m: &PyModule) -> PyResult<()> {
+fn _lib(m: &Bound<'_, PyModule>) -> PyResult<()> {
     // Client
     m.add_class::<MlsClient>()?;
 
