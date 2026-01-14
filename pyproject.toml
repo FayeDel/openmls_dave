@@ -72,5 +72,6 @@ dev = [
     "ruff>=0.14.11",
     "ty>=0.0.9",
     "pytest>=7.0",
-    "pytest-cov>=4.0"
+    "pytest-cov>=4.0",
+    "maturin-import-hook>=0.3.0",
 ]

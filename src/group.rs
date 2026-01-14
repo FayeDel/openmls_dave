@@ -1,9 +1,9 @@
-use crate::client::{deserialize_key_package, MlsClient, CIPHERSUITE};
+use crate::client::{CIPHERSUITE, MlsClient, deserialize_key_package};
 use crate::error::{DaveError, DaveResult};
+use parking_lot::RwLock;
 use pyo3::prelude::*;
 use std::collections::HashMap;
 use std::sync::Arc;
-use parking_lot::RwLock;
 
 use openmls::prelude::*;
 use openmls_traits::OpenMlsProvider;
@@ -121,11 +121,7 @@ impl MlsGroupWrapper {
     }
 
     pub fn get_epoch_authenticator(&self) -> Vec<u8> {
-        self.group
-            .read()
-            .epoch_authenticator()
-            .as_slice()
-            .to_vec()
+        self.group.read().epoch_authenticator().as_slice().to_vec()
     }
 
     pub fn merge_pending_commit(&mut self) -> PyResult<()> {
@@ -158,12 +154,8 @@ impl MlsGroupWrapper {
 /// Extract identity bytes from a credential
 fn get_credential_identity(credential: &Credential) -> Vec<u8> {
     match credential.credential_type() {
-        CredentialType::Basic => {
-            credential.serialized_content().to_vec()
-        }
-        _ => {
-            credential.serialized_content().to_vec()
-        }
+        CredentialType::Basic => credential.serialized_content().to_vec(),
+        _ => credential.serialized_content().to_vec(),
     }
 }
 
@@ -205,15 +197,11 @@ impl MlsGroupWrapper {
             .use_ratchet_tree_extension(true)
             .build();
 
-        let group = StagedWelcome::new_from_welcome(
-            client.get_crypto(),
-            &group_config,
-            welcome,
-            None,
-        )
-        .map_err(|e| DaveError::Mls(format!("{:?}", e)))?
-        .into_group(client.get_crypto())
-        .map_err(|e| DaveError::Mls(format!("{:?}", e)))?;
+        let group =
+            StagedWelcome::new_from_welcome(client.get_crypto(), &group_config, welcome, None)
+                .map_err(|e| DaveError::Mls(format!("{:?}", e)))?
+                .into_group(client.get_crypto())
+                .map_err(|e| DaveError::Mls(format!("{:?}", e)))?;
 
         Ok(MlsGroupWrapper {
             group: Arc::new(RwLock::new(group)),
@@ -234,11 +222,7 @@ impl MlsGroupWrapper {
         let (mls_message_out, welcome_out, _group_info) = self
             .group
             .write()
-            .add_members(
-                crypto,
-                &signer,
-                &[key_package],
-            )
+            .add_members(crypto, &signer, &[key_package])
             .map_err(|e| DaveError::Mls(format!("{:?}", e)))?;
 
         let commit_bytes: Vec<u8> = mls_message_out
@@ -273,11 +257,7 @@ impl MlsGroupWrapper {
         let (mls_message_out, welcome_out, _group_info) = self
             .group
             .write()
-            .add_members(
-                crypto,
-                &signer,
-                &validated,
-            )
+            .add_members(crypto, &signer, &validated)
             .map_err(|e| DaveError::Mls(format!("{:?}", e)))?;
 
         let commit_bytes: Vec<u8> = mls_message_out
@@ -310,11 +290,7 @@ impl MlsGroupWrapper {
         let (mls_message_out, _welcome_out, _group_info) = self
             .group
             .write()
-            .remove_members(
-                self.client.get_crypto(),
-                &signer,
-                &[leaf_index],
-            )
+            .remove_members(self.client.get_crypto(), &signer, &[leaf_index])
             .map_err(|e| DaveError::Mls(format!("{:?}", e)))?;
 
         let commit_bytes: Vec<u8> = mls_message_out
@@ -380,9 +356,10 @@ impl MlsGroupWrapper {
         };
 
         let (message_type, epoch) = match processed.into_content() {
-            ProcessedMessageContent::ApplicationMessage(_) => {
-                ("application".to_string(), self.group.read().epoch().as_u64())
-            }
+            ProcessedMessageContent::ApplicationMessage(_) => (
+                "application".to_string(),
+                self.group.read().epoch().as_u64(),
+            ),
             ProcessedMessageContent::ProposalMessage(_) => {
                 ("proposal".to_string(), self.group.read().epoch().as_u64())
             }
@@ -394,9 +371,10 @@ impl MlsGroupWrapper {
                     .map_err(|e| DaveError::Mls(format!("{:?}", e)))?;
                 ("commit".to_string(), epoch)
             }
-            ProcessedMessageContent::ExternalJoinProposalMessage(_) => {
-                ("external_join".to_string(), self.group.read().epoch().as_u64())
-            }
+            ProcessedMessageContent::ExternalJoinProposalMessage(_) => (
+                "external_join".to_string(),
+                self.group.read().epoch().as_u64(),
+            ),
         };
 
         Ok(ProcessedMessage {

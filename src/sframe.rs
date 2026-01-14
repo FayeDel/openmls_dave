@@ -1,14 +1,14 @@
 use crate::error::{DaveError, DaveResult};
 use aes_gcm::{
-    aead::{Aead, KeyInit},
     Aes128Gcm, Nonce,
+    aead::{Aead, KeyInit},
 };
 use hkdf::Hkdf;
 use pyo3::prelude::*;
 use sha2::Sha256;
-use std::sync::atomic::{AtomicU64, Ordering};
 use std::collections::HashMap;
 use std::sync::RwLock;
+use std::sync::atomic::{AtomicU64, Ordering};
 
 const TAG_SIZE: usize = 16;
 const KEY_SIZE: usize = 16;
@@ -38,7 +38,13 @@ impl SFrameHeader {
     #[staticmethod]
     pub fn parse(data: &[u8]) -> PyResult<(Self, usize)> {
         let (kid, ctr, consumed) = decode_header(data)?;
-        Ok((SFrameHeader { key_id: kid, counter: ctr }, consumed))
+        Ok((
+            SFrameHeader {
+                key_id: kid,
+                counter: ctr,
+            },
+            consumed,
+        ))
     }
 }
 
@@ -175,10 +181,13 @@ impl SFrameContext {
 
         // AAD is the header
         let ciphertext = cipher
-            .encrypt(nonce, aes_gcm::aead::Payload {
-                msg: &plaintext,
-                aad: &header,
-            })
+            .encrypt(
+                nonce,
+                aes_gcm::aead::Payload {
+                    msg: &plaintext,
+                    aad: &header,
+                },
+            )
             .map_err(|e| DaveError::Crypto(format!("{:?}", e)))?;
 
         // Output: header || ciphertext (includes tag)
@@ -209,10 +218,13 @@ impl SFrameContext {
         let nonce = Nonce::from_slice(&nonce);
 
         let plaintext = cipher
-            .decrypt(nonce, aes_gcm::aead::Payload {
-                msg: encrypted,
-                aad: header_bytes,
-            })
+            .decrypt(
+                nonce,
+                aes_gcm::aead::Payload {
+                    msg: encrypted,
+                    aad: header_bytes,
+                },
+            )
             .map_err(|e| DaveError::DecryptionFailed(format!("{:?}", e)))?;
 
         Ok((plaintext, header))
@@ -315,10 +327,13 @@ impl SFrameMultiContext {
         let nonce = Nonce::from_slice(&nonce);
 
         let ciphertext = cipher
-            .encrypt(nonce, aes_gcm::aead::Payload {
-                msg: &plaintext,
-                aad: &header,
-            })
+            .encrypt(
+                nonce,
+                aes_gcm::aead::Payload {
+                    msg: &plaintext,
+                    aad: &header,
+                },
+            )
             .map_err(|e| DaveError::Crypto(format!("{:?}", e)))?;
 
         let mut output = header;
@@ -350,10 +365,13 @@ impl SFrameMultiContext {
         let nonce = Nonce::from_slice(&nonce);
 
         let plaintext = cipher
-            .decrypt(nonce, aes_gcm::aead::Payload {
-                msg: encrypted,
-                aad: header_bytes,
-            })
+            .decrypt(
+                nonce,
+                aes_gcm::aead::Payload {
+                    msg: encrypted,
+                    aad: header_bytes,
+                },
+            )
             .map_err(|e| DaveError::DecryptionFailed(format!("{:?}", e)))?;
 
         Ok((plaintext, header))

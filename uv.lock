@@ -214,6 +214,7 @@ dev = [
 dev = [
     { name = "black" },
     { name = "isort" },
+    { name = "maturin-import-hook" },
     { name = "pytest" },
     { name = "pytest-cov" },
     { name = "ruff" },
@@ -228,6 +229,7 @@ provides-extras = ["dev"]
 dev = [
     { name = "black", specifier = ">=25.12.0" },
     { name = "isort", specifier = ">=7.0.0" },
+    { name = "maturin-import-hook", specifier = ">=0.3.0" },
     { name = "pytest", specifier = ">=7.0" },
     { name = "pytest-cov", specifier = ">=4.0" },
     { name = "ruff", specifier = ">=0.14.11" },

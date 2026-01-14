@@ -56,15 +56,15 @@ impl KeyRatchet {
 
     pub fn ratchet_to(&mut self, generation: u32) -> PyResult<Vec<u8>> {
         if generation < self.current_generation {
-            return Err(DaveError::InvalidState(
-                "Cannot ratchet backwards".into()
-            ).into());
+            return Err(DaveError::InvalidState("Cannot ratchet backwards".into()).into());
         }
 
         if generation - self.current_generation > MAX_GENERATION_GAP {
-            return Err(DaveError::InvalidState(
-                format!("Generation gap too large: {}", generation - self.current_generation)
-            ).into());
+            return Err(DaveError::InvalidState(format!(
+                "Generation gap too large: {}",
+                generation - self.current_generation
+            ))
+            .into());
         }
 
         self.current_generation = generation;
@@ -73,7 +73,7 @@ impl KeyRatchet {
 
     pub fn truncate_cache(&self, min_generation: u32) {
         let mut cache = self.cached_keys.write().unwrap();
-        cache.retain(|&gen, _| gen >= min_generation);
+        cache.retain(|&r#gen, _| r#gen >= min_generation);
     }
 
     pub fn clear_cache(&self) {
