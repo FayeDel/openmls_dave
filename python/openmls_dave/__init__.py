@@ -10,7 +10,6 @@ from openmls_dave._lib import (
     DAVE_PROTOCOL_VERSION,
     MEDIA_KEY_LENGTH,
     SFRAME_LABEL,
-
     CommitResult,  # part of Group
     # Key Ratchet
     KeyRatchet,
