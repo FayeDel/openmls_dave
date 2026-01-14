@@ -346,11 +346,10 @@ impl MlsGroupWrapper {
         let sender_identity: Option<Vec<u8>> = match processed.sender() {
             Sender::Member(leaf_index) => {
                 let group = self.group.read();
-                let identity = group
+                group
                     .members()
                     .find(|m| &m.index == leaf_index)
-                    .map(|m| get_credential_identity(&m.credential));
-                identity
+                    .map(|m| get_credential_identity(&m.credential))
             }
             _ => None,
         };
