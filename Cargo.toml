@@ -4,6 +4,8 @@ version = "0.1.0"
 edition = "2021"
 description = "OpenMLS bindings for Discord DAVE protocol"
 license = "MIT"
+readme = "README.md"
+repository = "https://github.com/FayeDel/openmls_dave"
 
 [lib]
 name = "openmls_dave"

@@ -303,7 +303,7 @@ impl SFrameMultiContext {
         let contexts = self.contexts.read().unwrap();
         let ctx = contexts
             .get(&self.local_key_id)
-            .ok_or_else(|| DaveError::InvalidKeyId(self.local_key_id))?;
+            .ok_or(DaveError::InvalidKeyId(self.local_key_id))?;
 
         let counter = ctx.counter.fetch_add(1, Ordering::SeqCst);
         let header = encode_header(self.local_key_id, counter);
@@ -334,7 +334,7 @@ impl SFrameMultiContext {
         let contexts = self.contexts.read().unwrap();
         let ctx = contexts
             .get(&header.key_id)
-            .ok_or_else(|| DaveError::InvalidKeyId(header.key_id))?;
+            .ok_or(DaveError::InvalidKeyId(header.key_id))?;
 
         let encrypted = &ciphertext[header_len..];
         if encrypted.len() < TAG_SIZE {

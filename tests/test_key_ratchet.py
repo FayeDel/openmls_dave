@@ -146,6 +146,7 @@ class TestKeyRatchetManager:
     def test_create_manager(self, base_key):
         """Test creating a key ratchet manager."""
         manager = KeyRatchetManager(base_key)
+        assert manager is not None
         # Should not raise
 
     def test_get_or_create_ratchet(self, base_key):

@@ -6,9 +6,8 @@ High-level DAVE session management, using the dataclasses type.
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from enum import Enum, auto
-from typing import Optional
 
 from openmls_dave._lib import (
     CommitResult,
@@ -39,7 +38,7 @@ class DaveParticipant:
     identity: bytes
 
     @classmethod
-    def from_identity(cls, identity: bytes) -> "DaveParticipant":
+    def from_identity(cls, identity: bytes) -> DaveParticipant:
         """Create participant from MLS identity."""
         # Parse user_id from identity if encoded
         try:
@@ -108,10 +107,10 @@ class DaveSession:
 
         # Create MLS client with user ID as identity
         self._client = MlsClient(str(user_id).encode())
-        self._group: Optional[MlsGroupWrapper] = None
-        self._sframe: Optional[SFrameContext] = None
-        self._multi_sframe: Optional[SFrameMultiContext] = None
-        self._ratchet_manager: Optional[KeyRatchetManager] = None
+        self._group: MlsGroupWrapper | None = None
+        self._sframe: SFrameContext | None = None
+        self._multi_sframe: SFrameMultiContext | None = None
+        self._ratchet_manager: KeyRatchetManager | None = None
 
         self._state = SessionState.INITIALIZED
         self._epoch = 0
@@ -128,7 +127,7 @@ class DaveSession:
         return self._group.epoch if self._group else 0
 
     @property
-    def group_id(self) -> Optional[bytes]:
+    def group_id(self) -> bytes | None:
         """Current group ID, if in a call."""
         return self._group.group_id if self._group else None
 

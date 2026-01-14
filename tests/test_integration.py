@@ -265,7 +265,7 @@ class TestEdgeCases:
     def test_multiple_creates_resets_session(self, session_alice):
         """Test that creating a new call resets the session."""
         session_alice.create_call(b"call_1")
-        epoch1 = session_alice.epoch
+        # epoch1 = session_alice.epoch
 
         session_alice.create_call(b"call_2")
         epoch2 = session_alice.epoch

@@ -4,8 +4,6 @@ Not strictly necessary, but including this feels easier down the road,
 especially because this points to Rust's bindings, at least in terms of pointing.
 """
 
-from typing import List, Optional, Tuple
-
 # Constants
 DAVE_PROTOCOL_VERSION: int
 SFRAME_LABEL: str
@@ -41,7 +39,7 @@ class MlsClient:
         ...
 
     @staticmethod
-    def from_string(identity_str: str) -> "MlsClient":
+    def from_string(identity_str: str) -> MlsClient:
         """
         Create a new MLS client with a string identity.
 
@@ -62,7 +60,7 @@ class MlsClient:
         """
         ...
 
-    def generate_key_packages(self, count: int) -> List[bytes]:
+    def generate_key_packages(self, count: int) -> list[bytes]:
         """
         Generate multiple key packages.
 
@@ -107,7 +105,7 @@ class MlsGroupWrapper:
         ...
 
     @staticmethod
-    def from_welcome(client: MlsClient, welcome_bytes: bytes) -> "MlsGroupWrapper":
+    def from_welcome(client: MlsClient, welcome_bytes: bytes) -> MlsGroupWrapper:
         """
         Join an existing group via a Welcome message.
 
@@ -120,7 +118,7 @@ class MlsGroupWrapper:
         """
         ...
 
-    def members(self) -> List[bytes]:
+    def members(self) -> list[bytes]:
         """
         Get the identities of all group members.
 
@@ -129,7 +127,7 @@ class MlsGroupWrapper:
         """
         ...
 
-    def add_member(self, key_package_bytes: bytes) -> "CommitResult":
+    def add_member(self, key_package_bytes: bytes) -> CommitResult:
         """
         Add a member to the group.
 
@@ -141,7 +139,7 @@ class MlsGroupWrapper:
         """
         ...
 
-    def add_members(self, key_packages: List[bytes]) -> "CommitResult":
+    def add_members(self, key_packages: list[bytes]) -> CommitResult:
         """
         Add multiple members to the group.
 
@@ -153,7 +151,7 @@ class MlsGroupWrapper:
         """
         ...
 
-    def remove_member(self, identity: bytes) -> "CommitResult":
+    def remove_member(self, identity: bytes) -> CommitResult:
         """
         Remove a member from the group.
 
@@ -165,7 +163,7 @@ class MlsGroupWrapper:
         """
         ...
 
-    def self_update(self) -> "CommitResult":
+    def self_update(self) -> CommitResult:
         """
         Perform a self-update to refresh keys.
 
@@ -174,7 +172,7 @@ class MlsGroupWrapper:
         """
         ...
 
-    def process_message(self, message_bytes: bytes) -> "ProcessedMessage":
+    def process_message(self, message_bytes: bytes) -> ProcessedMessage:
         """
         Process an incoming MLS message.
 
@@ -258,12 +256,12 @@ class CommitResult:
         ...
 
     @property
-    def welcome_message(self) -> Optional[bytes]:
+    def welcome_message(self) -> bytes | None:
         """The serialized Welcome message, if any."""
         ...
 
     @property
-    def group_info(self) -> Optional[bytes]:
+    def group_info(self) -> bytes | None:
         """The serialized GroupInfo, if any."""
         ...
 
@@ -280,7 +278,7 @@ class ProcessedMessage:
         ...
 
     @property
-    def sender_identity(self) -> Optional[bytes]:
+    def sender_identity(self) -> bytes | None:
         """The sender's identity, if available."""
         ...
 
@@ -324,7 +322,7 @@ class SFrameHeader:
         ...
 
     @staticmethod
-    def parse(data: bytes) -> Tuple["SFrameHeader", int]:
+    def parse(data: bytes) -> tuple[SFrameHeader, int]:
         """
         Parse an SFrame header from bytes.
 
@@ -386,7 +384,7 @@ class SFrameContext:
         """
         ...
 
-    def decrypt(self, ciphertext: bytes) -> Tuple[bytes, SFrameHeader]:
+    def decrypt(self, ciphertext: bytes) -> tuple[bytes, SFrameHeader]:
         """
         Decrypt a frame.
 
@@ -457,7 +455,7 @@ class SFrameMultiContext:
         """
         ...
 
-    def decrypt(self, ciphertext: bytes) -> Tuple[bytes, SFrameHeader]:
+    def decrypt(self, ciphertext: bytes) -> tuple[bytes, SFrameHeader]:
         """
         Decrypt a frame from any registered sender.
 

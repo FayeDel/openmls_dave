@@ -14,4 +14,18 @@ for the first three commits after initial, but I digress)~~
 This also uses black and isort for coding style.
 
 There's no official documentation yet; this is a WIP (whenever I have time available)
-(I still need to look into DAVE's voice opcodes, etc.)
+(I still need to look into DAVE's voice opcodes, etc.), and this README.md will be redone
+(eventually)
+
+However, installation of this library is:
+
+```bash
+pip install openmls_dave
+```
+
+## Features
+
+- MLS (RFC 9420) group key agreement
+- SFrame media encryption
+- Forward secrecy on membership changes
+- Full type hints (via .pyi)

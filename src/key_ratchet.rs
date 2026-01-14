@@ -172,10 +172,10 @@ impl KeyRatchetManager {
 
     pub fn get_or_create_ratchet(&self, sender_id: u64) -> PyResult<()> {
         let mut ratchets = self.ratchets.write().unwrap();
-        if !ratchets.contains_key(&sender_id) {
+        if let std::collections::hash_map::Entry::Vacant(e) = ratchets.entry(sender_id) {
             let sender_key = self.derive_sender_base_key(sender_id)?;
             let ratchet = KeyRatchet::new(sender_key, 16)?;
-            ratchets.insert(sender_id, ratchet);
+            e.insert(ratchet);
         }
         Ok(())
     }
@@ -186,7 +186,7 @@ impl KeyRatchetManager {
         let ratchets = self.ratchets.read().unwrap();
         ratchets
             .get(&sender_id)
-            .ok_or_else(|| DaveError::InvalidKeyId(sender_id))?
+            .ok_or(DaveError::InvalidKeyId(sender_id))?
             .get_key(generation)
     }
 

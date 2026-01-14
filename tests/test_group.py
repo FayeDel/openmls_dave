@@ -2,8 +2,6 @@
 Tests for MLS group functionality.
 """
 
-import pytest
-
 from openmls_dave import CommitResult
 from openmls_dave import MlsGroupWrapper as MlsGroup
 
@@ -55,7 +53,7 @@ class TestMlsGroup:
             to_bytes(client_charlie.generate_key_package()),
         ]
 
-        result = alice_group.add_members(key_packages)
+        alice_group.add_members(key_packages)
         alice_group.merge_pending_commit()
 
         assert alice_group.member_count == 3
@@ -224,7 +222,7 @@ class TestGroupScenarios:
         alice_group.merge_pending_commit()
 
         welcome = to_bytes(result.welcome_message)
-        bob_group = MlsGroup.from_welcome(client_bob, welcome)
+        MlsGroup.from_welcome(client_bob, welcome)
         charlie_group = MlsGroup.from_welcome(client_charlie, welcome)
 
         # Bob leaves (Alice removes him)

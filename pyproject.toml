@@ -1,4 +1,4 @@
-[build-system] # maturin develop needs this
+[build-system]
 requires = ["maturin>=1.0,<2.0"]
 build-backend = "maturin"
 
@@ -9,6 +9,7 @@ description = "OpenMLS bindings for Discord DAVE protocol implementation"
 readme = "README.md"
 requires-python = ">=3.11"
 license = { text = "MIT" }
+keywords = ["discord", "encryption", "mls", "e2ee", "sframe", "voice", "crypto", "dave", "openmls"]
 classifiers = [
     "Programming Language :: Rust",
     "Programming Language :: Python :: Implementation :: CPython",
@@ -24,7 +25,7 @@ dev = [
     "pytest>=7.0",
     "pytest-cov>=4.0",
     "pytest-asyncio>=0.21",
-    "maturin-import-hook>=0.3.0",
+    "maturin-import-hook>=0.3.0",  # autorebuild using maturin
 ]
 
 [tool.black]
@@ -32,6 +33,7 @@ line-length = 120
 
 [tool.isort]
 profile = "black"
+line_length = 120
 skip = ["__init__.py", "__init__.pyi", ".venv"]
 
 [tool.maturin]
@@ -45,9 +47,31 @@ python_files = ["test_*.py"]
 python_functions = ["test_*"]
 addopts = "-v --tb=short"
 
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+# Exclude test and build artifacts
+extend-exclude = [
+    ".venv",
+    "dist",
+    "build",
+    "target",
+]
+
+[tool.ruff.lint]
+task-tags = ["TODO", "FIXME", "NOTE"]
+select = ["E", "F", "W", "N", "UP"]  # Just errors and syntax issues
+ignore = []
+
+[tool.uv]  # if UV handles the rebuild, if necessary.
+cache-keys = [{file = "pyproject.toml"}, {file = "Cargo.toml"}, {file = "**/*.rs"}]
+
+
 [dependency-groups]
 dev = [
     "black>=25.12.0",
     "isort>=7.0.0",
+    "ruff>=0.14.11",
     "ty>=0.0.9",
 ]

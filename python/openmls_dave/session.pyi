@@ -4,7 +4,6 @@ Type stubs for the session module.
 
 from dataclasses import dataclass
 from enum import Enum
-from typing import Optional
 
 from openmls_dave._lib import (
     CommitResult,
@@ -33,7 +32,7 @@ class DaveParticipant:
     identity: bytes
 
     @classmethod
-    def from_identity(cls, identity: bytes) -> "DaveParticipant":
+    def from_identity(cls, identity: bytes) -> DaveParticipant:
         """Create participant from MLS identity."""
         ...
 
@@ -81,10 +80,10 @@ class DaveSession:
     key_id: int
 
     _client: MlsClient
-    _group: Optional[MlsGroupWrapper]
-    _sframe: Optional[SFrameContext]
-    _multi_sframe: Optional[SFrameMultiContext]
-    _ratchet_manager: Optional[KeyRatchetManager]
+    _group: MlsGroupWrapper | None
+    _sframe: SFrameContext | None
+    _multi_sframe: SFrameMultiContext | None
+    _ratchet_manager: KeyRatchetManager | None
     _state: SessionState
     _epoch: int
     _participants: dict[int, DaveParticipant]
@@ -109,7 +108,7 @@ class DaveSession:
         ...
 
     @property
-    def group_id(self) -> Optional[bytes]:
+    def group_id(self) -> bytes | None:
         """Current group ID, if in a call."""
         ...
 
